@@ -42,8 +42,9 @@ jobs:
 
       - name: Delete Old Container
         run: |
-          if [ "$(docker ps -q -f name=simple-todo-app-container)" ]; then
-            docker rm -f simple-todo-app-container
+          if [ "$(docker ps -aq -f name=simple-todo-app-container)" ]; then
+            docker stop simple-todo-app-container || true
+            docker rm simple-todo-app-container || true
           fi
 
       - name: Run the Container
