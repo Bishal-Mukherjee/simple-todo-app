@@ -46,7 +46,7 @@ pool.connect((err) => {
 
 // Routes
 app.get("/", (req, res) => {
-  res.send(" 🚀🚀 SERVER WORKING ");
+  res.send(" 🚀🚀🚀 SERVER WORKING ");
 });
 
 app.use("/api/v1", apiRoutes);
