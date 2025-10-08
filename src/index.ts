@@ -4,7 +4,7 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import morgan from "morgan";
-// import { pool } from "@/config/db";
+import { pool } from "@/config/db";
 import { config } from "@/config/config";
 import { rateLimiter } from "@/utils/rate-limit";
 import { router as apiRoutes } from "@/routes";
@@ -35,14 +35,14 @@ app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(rateLimiter);
 
 // DB Connection
-// pool.connect((err) => {
-//   if (err) {
-//     console.error("Error connecting to Database", err.message);
-//     process.exit(1);
-//   } else {
-//     console.info("✅ Connected to database");
-//   }
-// });
+pool.connect((err) => {
+  if (err) {
+    console.error("Error connecting to Database", err.message);
+    process.exit(1);
+  } else {
+    console.info("✅ Connected to database");
+  }
+});
 
 // Routes
 app.get("/", (req, res) => {
